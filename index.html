@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orvexa business analytics dashboard portfolio project">
+  <title>Orvexa | Business Analytics</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+      <div class="logo-row">
+        <div class="logo">ORVEXA<span>.</span></div>
+        <button class="close-sidebar" id="closeSidebar" aria-label="Close menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="workspace-switcher">
+        <div class="workspace-icon">O</div>
+        <div class="workspace-details">
+          <strong>Orvexa Studio</strong>
+          <small>Business workspace</small>
+        </div>
+        <i data-lucide="chevrons-up-down"></i>
+      </div>
+
+      <p class="menu-label">WORKSPACE</p>
+
+      <nav class="main-navigation">
+        <a href="#" class="nav-link active">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#" class="nav-link">
+          <i data-lucide="chart-no-axes-combined"></i>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-link">
+          <i data-lucide="receipt"></i>
+          <span>Transactions</span>
+        </a>
+        <a href="#" class="nav-link">
+          <i data-lucide="users"></i>
+          <span>Customers</span>
+        </a>
+        <a href="#" class="nav-link">
+          <i data-lucide="package"></i>
+          <span>Products</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p class="menu-label">PREFERENCES</p>
+
+        <a href="#" class="nav-link">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+
+        <a href="#" class="nav-link">
+          <i data-lucide="circle-help"></i>
+          <span>Help & Support</span>
+        </a>
+
+        <div class="sidebar-user">
+          <div class="avatar">S</div>
+          <div class="sidebar-user-details">
+            <strong>Samuel Uwah</strong>
+            <small>Administrator</small>
+          </div>
+          <i data-lucide="more-horizontal"></i>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <div>
+            <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+            <h1>Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="profile">
+
+          <button class="notification" id="notificationBtn" aria-label="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+
+          <div class="avatar">S</div>
+
+          <div class="profile-details">
+            <strong>Samuel Uwah</strong>
+            <small>Administrator</small>
+          </div>
+
+          <i data-lucide="chevron-down" class="profile-chevron"></i>
+
+        </div>
+
+      </header>
+
+      <section class="welcome">
+
+        <div>
+          <h2>Good morning, Samuel 👋</h2>
+          <p>Here's what's happening with your business today.</p>
+        </div>
+
+        <button id="exportBtn">
+          <i data-lucide="download"></i>
+          Export report
+        </button>
+
+      </section>
+
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <p>Total Revenue</p>
+            <i data-lucide="wallet"></i>
+          </div>
+          <h2>$48,294</h2>
+          <span class="positive">↑ 12.8% this month</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <p>Total Orders</p>
+            <i data-lucide="shopping-bag"></i>
+          </div>
+          <h2>1,284</h2>
+          <span class="positive">↑ 8.2% this month</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <p>Customers</p>
+            <i data-lucide="users"></i>
+          </div>
+          <h2>8,549</h2>
+          <span class="positive">↑ 5.4% this month</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <p>Conversion Rate</p>
+            <i data-lucide="trending-up"></i>
+          </div>
+          <h2>4.86%</h2>
+          <span class="negative">↓ 0.6% this month</span>
+        </article>
+
+      </section>
+
+      <section class="content-grid">
+
+        <article class="panel revenue-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Revenue Overview</h3>
+              <p>Track your business performance</p>
+            </div>
+
+            <select id="periodSelect">
+              <option value="monthly">Last 7 months</option>
+              <option value="yearly">Last 12 months</option>
+            </select>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+          </div>
+
+        </article>
+
+        <article class="panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Sales Distribution</h3>
+              <p>Revenue by category</p>
+            </div>
+          </div>
+
+          <div class="chart-container doughnut-container">
+            <canvas id="salesChart"></canvas>
+          </div>
+
+        </article>
+
+      </section>
+
+      <section class="panel transactions-panel">
+
+        <div class="panel-heading">
+          <div>
+            <h3>Recent Transactions</h3>
+            <p>Your latest customer orders</p>
+          </div>
+
+          <a href="#">View all →</a>
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Olivia Rhye</td>
+                <td>#ORV-2048</td>
+                <td>Dec 08, 2026</td>
+                <td>$420.00</td>
+                <td><span class="status paid">Paid</span></td>
+              </tr>
+
+              <tr>
+                <td>Phoenix Baker</td>
+                <td>#ORV-2047</td>
+                <td>Dec 07, 2026</td>
+                <td>$285.00</td>
+                <td><span class="status pending">Pending</span></td>
+              </tr>
+
+              <tr>
+                <td>Lana Steiner</td>
+                <td>#ORV-2046</td>
+                <td>Dec 07, 2026</td>
+                <td>$640.00</td>
+                <td><span class="status paid">Paid</span></td>
+              </tr>
+
+              <tr>
+                <td>Demi Wilkinson</td>
+                <td>#ORV-2045</td>
+                <td>Dec 06, 2026</td>
+                <td>$190.00</td>
+                <td><span class="status cancelled">Cancelled</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </section>
+
+      <footer>
+        © 2026 Orvexa Analytics. Portfolio demonstration project.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
