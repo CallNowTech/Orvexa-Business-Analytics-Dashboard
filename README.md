@@ -39,6 +39,10 @@ Orvexa is a business analytics dashboard project focused on providing an organiz
 
 GitHub: https://github.com/CallNowTech
 
+## Dashboard Preview
+
+![Orvexa Business Analytics Dashboard](orvexa-dashboard.png)
+
 ---
 
 *Orvexa is a portfolio project demonstrating frontend development and dashboard interface design.*
